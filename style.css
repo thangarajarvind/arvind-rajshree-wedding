@@ -88,7 +88,8 @@ main.show{visibility:visible}
 .hero>*{position:relative}
 .hero-blessing{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--ink-soft);margin-bottom:16px;text-align:left}
 .hero-blessing b{color:var(--maroon);font-weight:500}
-.hero-ganesha{width:58px;height:58px;object-fit:contain;mix-blend-mode:multiply}
+.hero-ganesha{width:58px;height:58px;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.22) brightness(1.08);
+  -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 95%);mask-image:radial-gradient(circle,#000 55%,transparent 95%)}
 .monogram-wrap{position:relative;width:min(300px,70vw);aspect-ratio:1;display:grid;place-items:center;margin:4px 0 6px}
 .mandala{position:absolute;inset:0;width:100%;height:100%;animation:spin 120s linear infinite;color:var(--gold-soft)}
 .monogram{font-family:var(--script);font-size:clamp(5rem,17vw,7.5rem);color:var(--maroon);line-height:1;position:relative;text-shadow:0 2px 0 #fff8}
@@ -182,8 +183,8 @@ main.show{visibility:visible}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .event{padding:36px 34px;text-align:center;background:#fffaf0 var(--paper-tex);border:1px solid var(--gold-soft);position:relative;display:flex;flex-direction:column;align-items:center}
 .event.featured{border-color:var(--gold);box-shadow:0 0 0 6px #fffaf0,0 0 0 7px var(--gold-soft)}
-.event-art{height:150px;width:auto;mix-blend-mode:multiply;margin-bottom:14px;
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 52%,transparent 92%);mask-image:radial-gradient(ellipse at center,#000 52%,transparent 92%)}
+.event-art{height:150px;width:auto;mix-blend-mode:multiply;filter:contrast(1.18) brightness(1.08);margin-bottom:14px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 95%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 95%)}
 .event-art.wide{height:110px;margin:20px 0 34px}
 .event-tag{font-family:var(--display);font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-deep)}
 .event h3{font-family:var(--script);font-weight:400;font-size:3rem;color:var(--maroon);line-height:1.1}
@@ -306,7 +307,7 @@ main.show{visibility:visible}
   .invite{padding:56px 16px}
   .hero{padding:84px 16px 140px;min-height:auto}
   .monogram-wrap{width:min(230px,62vw)}
-  .monogram{font-size:clamp(3.8rem,15vw,5.2rem)}
+  .monogram{font-size:clamp(3rem,11.5vw,4.2rem)}
   .hero-names{font-size:clamp(2.8rem,11vw,3.8rem);padding:0 12px}
   .hero-temple{width:max(100%,640px)}
   .ritual-grid,.guide-grid,.contacts,.rsvp-form .row{grid-template-columns:1fr}
