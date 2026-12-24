@@ -191,4 +191,15 @@
   /* ───────── TOAST ───────── */
   let tt;
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
+
+  /* ───────── DYNAMIC FAVICON (exact Great Vibes AR) ───────── */
+  document.fonts.ready.then(() => {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const x = c.getContext('2d');
+    x.fillStyle = '#5a1418'; x.beginPath(); x.arc(32, 32, 30, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#b08a57'; x.lineWidth = 2.5; x.stroke();
+    x.fillStyle = '#f5ecdc'; x.font = '32px "Great Vibes", cursive'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('A', 22, 31); x.fillText('R', 40, 38);
+    const link = $('link[rel="icon"]'); if (link) link.href = c.toDataURL('image/png');
+  });
 })();
