@@ -1,4 +1,4 @@
-/* Arvind & Rajshree — wedding invitation */
+/* Arvind & Rajshree · wedding invitation */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -9,13 +9,13 @@
   const RECEPTION_END = new Date('2027-02-19T21:00:00+05:30');
   const EVENTS = {
     muhurtham: {
-      title: 'Arvind & Rajshree — Wedding Muhurtham',
+      title: 'Arvind & Rajshree · Wedding Muhurtham',
       start: '20270217T230000Z', end: '20270218T003000Z',
       location: 'Arulmigu Sri Balathandayuthapani Swamy Temple, Elagampalayam, Sirumugai, Tamil Nadu',
       details: 'Muhurtham 4:30 AM – 6:00 AM IST. With love, the families of M. Thangaraj & T. Poornima and K. Balasundaram & B. Kalaiselvi.'
     },
     reception: {
-      title: 'Arvind & Rajshree — Wedding Reception',
+      title: 'Arvind & Rajshree · Wedding Reception',
       start: '20270219T123000Z', end: '20270219T153000Z',
       location: 'K.V.R. Mahal, Karamadai, Mettupalayam Road, Coimbatore, Tamil Nadu',
       details: 'Reception 6:00 PM – 9:00 PM IST. We look forward to celebrating with you!'
@@ -128,18 +128,6 @@
   }
   const cdTimer = setInterval(countdown, 1000); countdown();
 
-  /* ───────── LOCAL TIME ZONE NOTE ───────── */
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (tz !== 'Asia/Calcutta' && tz !== 'Asia/Kolkata') {
-    $$('.event-local').forEach(el => {
-      const s = new Date(el.dataset.start), e = new Date(el.dataset.end);
-      const day = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).format(s);
-      const t = d => new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(d);
-      const zone = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(s).find(p => p.type === 'timeZoneName')?.value || '';
-      el.textContent = `Your time: ${day}, ${t(s)} – ${t(e)} ${zone}`;
-    });
-  }
-
   /* ───────── CALENDAR ───────── */
   $$('.cal-btn').forEach(btn => btn.addEventListener('click', () => {
     const ev = EVENTS[btn.dataset.ics];
@@ -171,7 +159,7 @@
 
   /* ───────── SHARE ───────── */
   $('#shareBtn').addEventListener('click', async () => {
-    const data = { title: 'Arvind & Rajshree · Wedding', text: 'You are invited to the wedding of Arvind & Rajshree — 18 Feb 2027 🌸', url: location.href.split('?')[0] };
+    const data = { title: 'Arvind & Rajshree · Wedding', text: 'You are invited to the wedding of Arvind & Rajshree · 18 Feb 2027 🌸', url: location.href.split('?')[0] };
     if (navigator.share) { try { await navigator.share(data); } catch (e) {} }
     else { await navigator.clipboard?.writeText(data.url); toast('Link copied'); }
   });

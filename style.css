@@ -81,14 +81,14 @@ a{color:inherit}
 .nav-burger.x span:first-child{top:11px;transform:rotate(45deg)}.nav-burger.x span:last-child{top:11px;transform:rotate(-45deg)}
 
 /* ───────── HERO ───────── */
-main{opacity:0;transition:opacity 1s ease .2s}
-main.show{opacity:1}
+main{visibility:hidden}
+main.show{visibility:visible}
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 20px 200px;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#fffaf0 0%,transparent 60%);pointer-events:none}
 .hero>*{position:relative}
 .hero-blessing{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--ink-soft);margin-bottom:16px;text-align:left}
 .hero-blessing b{color:var(--maroon);font-weight:500}
-.hero-ganesha{width:44px;height:48px;object-fit:cover;border-radius:50%;mix-blend-mode:multiply}
+.hero-ganesha{width:58px;height:58px;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.25) brightness(1.08)}
 .monogram-wrap{position:relative;width:min(300px,70vw);aspect-ratio:1;display:grid;place-items:center;margin:4px 0 6px}
 .mandala{position:absolute;inset:0;width:100%;height:100%;animation:spin 120s linear infinite;color:var(--gold-soft)}
 .monogram{font-family:var(--script);font-size:clamp(5rem,17vw,7.5rem);color:var(--maroon);line-height:1;position:relative;text-shadow:0 2px 0 #fff8}
@@ -101,13 +101,13 @@ main.show{opacity:1}
 .hero-date b{font-family:var(--serif);font-weight:500;font-size:1.6rem;letter-spacing:.05em;color:var(--ink);border-left:1px solid var(--gold-soft);border-right:1px solid var(--gold-soft);padding:0 18px;text-transform:none}
 .hero-date small{font-size:.75em;font-style:italic}
 .countdown{display:flex;gap:12px}
-.countdown div{width:76px;padding:12px 0 8px;border:1px solid var(--gold-soft);background:#fffaf080;position:relative}
+.countdown div{width:76px;padding:12px 0 8px;border:1px solid var(--gold-soft);background:#fffaf0d8;position:relative}
 .countdown div::before{content:"";position:absolute;inset:3px;border:1px solid #d9c19a55}
 .countdown b{display:block;font-family:var(--display);font-weight:400;font-size:1.9rem;color:var(--maroon);line-height:1}
 .countdown span{font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
 .countdown-label{margin-top:10px;font-style:italic;color:var(--ink-soft);font-size:.95rem}
-.hero-temple{position:absolute!important;bottom:0;left:50%;transform:translateX(-50%);width:min(1100px,140vw);mix-blend-mode:multiply;opacity:.75;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 75%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%,#000 75%,transparent 100%)}
+.hero-temple{position:absolute!important;bottom:0;left:0;width:100%;min-width:900px;height:auto;mix-blend-mode:multiply;opacity:.24;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 35%,#000 85%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 35%,#000 85%,transparent 100%)}
 .scroll-cue{position:absolute!important;bottom:24px;z-index:2;width:24px;height:38px;border:1.5px solid var(--gold-deep);border-radius:12px}
 .scroll-cue span{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--maroon);animation:scroll 1.8s infinite}
 
@@ -182,7 +182,8 @@ main.show{opacity:1}
 .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .event{padding:36px 34px;text-align:center;background:#fffaf0 var(--paper-tex);border:1px solid var(--gold-soft);position:relative;display:flex;flex-direction:column;align-items:center}
 .event.featured{border-color:var(--gold);box-shadow:0 0 0 6px #fffaf0,0 0 0 7px var(--gold-soft)}
-.event-art{height:150px;width:auto;mix-blend-mode:multiply;margin-bottom:14px}
+.event-art{height:150px;width:auto;mix-blend-mode:multiply;filter:contrast(1.12) brightness(1.06);margin-bottom:14px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 62%,transparent 98%);mask-image:radial-gradient(ellipse at center,#000 62%,transparent 98%)}
 .event-art.wide{height:110px;margin:20px 0 34px}
 .event-tag{font-family:var(--display);font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-deep)}
 .event h3{font-family:var(--script);font-weight:400;font-size:3rem;color:var(--maroon);line-height:1.1}
@@ -206,8 +207,8 @@ main.show{opacity:1}
 
 /* ───────── RITUALS ───────── */
 .rituals{max-width:1100px}
-.ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.ritual{background:none;border:none;perspective:900px;height:230px;text-align:center;color:inherit}
+.ritual-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.ritual{flex:0 1 calc((100% - 44px) / 3);min-width:260px;background:none;border:none;perspective:900px;height:230px;text-align:center;color:inherit}
 .r-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.8,.3,1);transform-style:preserve-3d}
 .ritual.flip .r-inner,.ritual:focus-visible .r-inner{transform:rotateY(180deg)}
 @media (hover:hover){.ritual:hover .r-inner{transform:rotateY(180deg)}}
