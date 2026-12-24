@@ -7,7 +7,6 @@
   /* ───────── CONFIG ───────── */
   const MUHURTHAM = new Date('2027-02-18T04:30:00+05:30');
   const RECEPTION_END = new Date('2027-02-19T21:00:00+05:30');
-  const WHATSAPP = { Groom: '919442002917', Bride: '919442146757', Both: '919442002917' };
   const EVENTS = {
     muhurtham: {
       title: 'Arvind & Rajshree — Wedding Muhurtham',
@@ -98,29 +97,12 @@
   }
   const shower = (n = 90) => { if (!reduceMotion) spawn(n); };
 
-  /* ───────── TEMPLE BELL (Web Audio, no file needed) ───────── */
-  function bell() {
-    if (!$('#soundToggle').checked) return;
-    try {
-      const ac = new (window.AudioContext || window.webkitAudioContext)();
-      const ring = (when) => {
-        const out = ac.createGain(); out.connect(ac.destination);
-        out.gain.setValueAtTime(.0001, when); out.gain.exponentialRampToValueAtTime(.35, when + .01); out.gain.exponentialRampToValueAtTime(.0001, when + 4.5);
-        [[523, 1], [1046, .5], [1380, .35], [2093, .2], [2740, .12]].forEach(([f, a]) => {
-          const o = ac.createOscillator(), g = ac.createGain();
-          o.frequency.value = f; o.type = 'sine'; g.gain.value = a;
-          o.connect(g).connect(out); o.start(when); o.stop(when + 4.6);
-        });
-      };
-      ring(ac.currentTime); ring(ac.currentTime + .9);
-    } catch (e) { /* audio unsupported */ }
-  }
-
   /* ───────── INTRO ───────── */
   const intro = $('#intro'), env = $('#envelope');
   function openInvite() {
     if (env.classList.contains('open')) return;
-    env.classList.add('open'); $('#introHint').style.opacity = 0; bell();
+    env.classList.add('open'); $('#introHint').style.opacity = 0;
+    $('#bgSong')?.play().catch(() => {});
     setTimeout(() => {
       intro.classList.add('gone'); document.body.classList.remove('locked');
       $('#main').classList.add('show'); $('#nav').classList.add('show'); shower(140);
@@ -186,36 +168,6 @@
 
   /* ───────── RITUAL FLIP (touch) ───────── */
   $$('.ritual').forEach(r => r.addEventListener('click', () => r.classList.toggle('flip')));
-
-  /* ───────── RSVP → WhatsApp ───────── */
-  $('#rsvpForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const events = f.getAll('events');
-    const msg = `Vanakkam! 🙏\nRSVP for Arvind & Rajshree's wedding\n\nName: ${f.get('name')}\nGuests: ${f.get('count')}\nAttending: ${events.length ? events.join(', ') : 'Unable to attend — sending blessings'}\n${f.get('note') ? `Note: ${f.get('note')}` : ''}`;
-    window.open(`https://wa.me/${WHATSAPP[f.get('side')]}?text=${encodeURIComponent(msg.trim())}`, '_blank', 'noopener');
-    shower(80); toast('Thank you! Opening WhatsApp…');
-  });
-
-  /* ───────── BLESSINGS WALL (stored locally in this browser) ───────── */
-  const KEY = 'ar-wishes';
-  const wall = $('#wishWall');
-  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  function renderWishes() {
-    const list = JSON.parse(localStorage.getItem(KEY) || '[]');
-    wall.innerHTML = list.length ? list.slice().reverse().map((w, i) =>
-      `<div class="wish" style="--r:${((i * 37) % 7) - 3}deg;animation-delay:${-i * .7}s"><p>“${esc(w.msg)}”</p><b>${esc(w.from)}</b></div>`).join('')
-      : '<p class="wish-empty">Be the first to tie a wish for the couple ✨</p>';
-  }
-  $('#wishForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const f = new FormData(e.target);
-    const list = JSON.parse(localStorage.getItem(KEY) || '[]');
-    list.push({ from: f.get('from').trim(), msg: f.get('msg').trim(), at: Date.now() });
-    localStorage.setItem(KEY, JSON.stringify(list));
-    e.target.reset(); renderWishes(); shower(50); toast('Your wish has been tied 🎐');
-  });
-  renderWishes();
 
   /* ───────── SHARE ───────── */
   $('#shareBtn').addEventListener('click', async () => {
