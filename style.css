@@ -310,7 +310,11 @@ main.show{visibility:visible}
   .hero-temple{width:max(100%,640px)}
   .ritual-grid,.guide-grid,.contacts,.rsvp-form .row{grid-template-columns:1fr}
   .rsvp-form{padding:28px 20px}
-  .invite-card{padding:40px 20px}
+  .invite-card{padding:40px 18px}
+  .invite-deities{font-size:.52rem;letter-spacing:.1em}
+  .invite-hosts{font-size:.92rem;line-height:1.6}
+  .invite-couple{font-size:1.45rem}
+  .invite-panchang{font-size:.6rem;letter-spacing:.08em}
   .countdown{gap:8px}
   .countdown div{width:64px}
   .hero-date{gap:8px 14px;letter-spacing:.15em;flex-wrap:wrap;justify-content:center}
