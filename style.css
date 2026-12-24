@@ -308,7 +308,10 @@ main.show{visibility:visible}
   .monogram{font-size:clamp(3rem,11.5vw,4.2rem)}
   .hero-names{font-size:clamp(2.8rem,11vw,3.8rem);padding:0 12px}
   .hero-temple{width:max(100%,640px)}
-  .ritual-grid,.guide-grid,.contacts,.rsvp-form .row{grid-template-columns:1fr}
+  .ritual-grid{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding:4px 4px 12px;scrollbar-width:none}
+  .ritual-grid::-webkit-scrollbar{display:none}
+  .ritual{flex:0 0 76%;min-width:0;scroll-snap-align:center;height:210px}
+  .guide-grid,.contacts,.rsvp-form .row{grid-template-columns:1fr}
   .rsvp-form{padding:28px 20px}
   .invite-card{padding:40px 18px}
   .invite-deities{font-size:.52rem;letter-spacing:.1em}
