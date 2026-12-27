@@ -101,7 +101,7 @@
   const intro = $('#intro'), env = $('#envelope');
   function openInvite() {
     if (env.classList.contains('open')) return;
-    env.classList.add('open'); $('#introHint').style.opacity = 0;
+    env.classList.add('open'); intro.classList.add('opening');
     $('#bgSong')?.play().catch(() => {});
     setTimeout(() => {
       intro.classList.add('gone'); document.body.classList.remove('locked');

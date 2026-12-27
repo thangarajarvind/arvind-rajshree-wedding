@@ -35,7 +35,7 @@ a{color:inherit}
 .intro-hint{font-style:italic;color:var(--gold-soft);z-index:1;animation:pulse 2s ease-in-out infinite}
 .intro-sound{position:absolute;bottom:22px;font-family:var(--sans);font-size:.72rem;color:#d9c19a99;letter-spacing:.08em;display:flex;gap:6px;align-items:center;cursor:pointer}
 .intro-sound input{accent-color:var(--gold)}
-.envelope{--w:min(380px,84vw);--h:calc(var(--w)*.64);position:relative;width:var(--w);height:var(--h);perspective:1200px;z-index:1;filter:drop-shadow(0 25px 40px #0007)}
+.envelope{--w:min(380px,84vw);--h:calc(var(--w)*.64);position:relative;width:var(--w);height:var(--h);z-index:1;filter:drop-shadow(0 25px 40px #0007)}
 .env-back{position:absolute;inset:0;background:var(--paper-3);border-radius:4px}
 .env-front{position:absolute;inset:0;border-radius:4px;z-index:3;
   background:linear-gradient(180deg,#f3e7d2,#efe0c4);
@@ -57,8 +57,11 @@ a{color:inherit}
 .seal span{font-family:var(--script);font-size:2rem;color:#f6d7b0;text-shadow:0 1px 0 #0005;letter-spacing:-2px}
 .seal:hover{transform:translate(-50%,-50%) scale(1.07)}
 .envelope.open .seal{transform:translate(-50%,-50%) scale(1.6) rotate(25deg);opacity:0;pointer-events:none}
-.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-.envelope.open .env-letter{transform:translateY(-62%)}
+.envelope.open .env-flap{transform:scaleY(-1);z-index:1}
+.envelope.open .env-letter{transform:translateY(-62%) scale(1.03)}
+#intro .intro-kicker{transition:opacity .6s}
+#intro.opening .intro-kicker{opacity:0}
+#intro.opening .intro-hint{animation:none;opacity:0;transition:opacity .4s}
 
 /* ───────── PETALS / PROGRESS ───────── */
 #petals{position:fixed;inset:0;pointer-events:none;z-index:120}
@@ -140,6 +143,7 @@ main.show{visibility:visible}
 .corner{position:absolute;width:46px;height:46px;border:2px solid var(--gold)}
 .corner.tl{top:18px;left:18px;border-right:0;border-bottom:0}.corner.tr{top:18px;right:18px;border-left:0;border-bottom:0}
 .corner.bl{bottom:18px;left:18px;border-right:0;border-top:0}.corner.br{bottom:18px;right:18px;border-left:0;border-top:0}
+.invite-deities b{margin:0 .8em;font-weight:400}
 .invite-deities{font-family:var(--sans);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
 .invite-card h2{font-size:clamp(2.6rem,8vw,3.6rem);color:var(--maroon);margin:10px 0 18px}
 .invite-hosts{font-family:var(--display);font-size:1.15rem;color:var(--ink);line-height:1.7}
@@ -293,13 +297,13 @@ main.show{visibility:visible}
   .couple-grid{grid-template-columns:1fr}
   .couple-and{text-align:center;margin:-10px 0}
   .event-grid{grid-template-columns:1fr}
-  .ritual-grid,.guide-grid{grid-template-columns:1fr 1fr}
+  .guide-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:720px){
   body{font-size:18px}
   #nav{padding:10px 18px}
   .nav-burger{display:block}
-  #navLinks{position:fixed;top:56px;left:0;right:0;flex-direction:column;align-items:center;gap:18px;padding:24px;background:#f5ecdcf7;border-bottom:1px solid var(--gold-soft);transform:translateY(-140%);transition:transform .4s;z-index:-1}
+  #navLinks{position:fixed;top:56px;left:0;right:0;flex-direction:column;align-items:center;gap:18px;padding:24px;background:#f5ecdc;box-shadow:0 12px 24px -12px #5a141855;border-bottom:1px solid var(--gold-soft);transform:translateY(-140%);transition:transform .4s;z-index:-1}
   #navLinks.open{transform:none}
   .section{padding:56px 18px}
   .invite{padding:56px 16px}
@@ -308,9 +312,30 @@ main.show{visibility:visible}
   .monogram{font-size:clamp(3rem,11.5vw,4.2rem)}
   .hero-names{font-size:clamp(2.8rem,11vw,3.8rem);padding:0 12px}
   .hero-temple{width:max(100%,640px)}
-  .ritual-grid{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding:4px 4px 12px;scrollbar-width:none}
+  .ritual-grid{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:14px;padding:4px 12vw 12px;margin:0 -18px;scrollbar-width:none}
   .ritual-grid::-webkit-scrollbar{display:none}
-  .ritual{flex:0 0 76%;min-width:0;scroll-snap-align:center;height:210px}
+  .ritual{flex:0 0 100%;min-width:0;scroll-snap-align:center;height:210px}
+  .ritual-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76vw;}
+  .ritual{flex:none}
+  .ritual.reveal{opacity:1;transform:none}
+  .r-inner{transform:none!important;transform-style:flat}
+  .r-front,.r-back{backface-visibility:visible;-webkit-backface-visibility:visible;transition:opacity .45s}
+  .r-back{transform:none;opacity:0;pointer-events:none}
+  .ritual.flip .r-front{opacity:0}
+  .ritual.flip .r-back{opacity:1}
+  .invite-deities span{display:block}
+  .invite-deities b{display:none}
+  .invite-deities span+b+span{margin-top:4px}
+  .invite-deities{line-height:1.7}
+  .hero-blessing{flex-direction:column;text-align:center}
+  .btn{min-height:46px}
+  .nav-burger{width:44px;height:44px}
+  .nav-burger span{left:10px;right:10px}
+  .nav-burger span:first-child{top:16px}.nav-burger span:last-child{top:26px}
+  .nav-burger.x span:first-child,.nav-burger.x span:last-child{top:21px}
+  #navLinks a{display:block;padding:10px 24px;font-size:.85rem}
+  .seal span{font-size:1.7rem}
+  .cal-menu a,.cal-menu button{padding:12px 8px}
   .guide-grid,.contacts,.rsvp-form .row{grid-template-columns:1fr}
   .rsvp-form{padding:28px 20px}
   .invite-card{padding:40px 18px}
