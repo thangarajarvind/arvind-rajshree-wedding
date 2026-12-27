@@ -50,11 +50,9 @@
     ring(16, 100, 34, 9, 11.25);
     ring(32, 150, 20, 5);
     for (let i = 0; i < 48; i++) add('circle', { r: 2.2, cx: 0, cy: -182, transform: `rotate(${i * 7.5})`, fill: 'currentColor', stroke: 'none' }, g);
-    // Pause song when tab/app is backgrounded or closed; resume on return
+    // Pause song when tab/app is backgrounded or closed (stays paused)
   document.addEventListener('visibilitychange', () => {
-    if (!song || !songStarted) return;
-    if (document.hidden) song.pause();
-    else song.play().catch(() => {});
+    if (song && songStarted && document.hidden) song.pause();
   });
   addEventListener('pagehide', () => { if (song) song.pause(); });
 })();
@@ -210,11 +208,9 @@
     x.fillText('A', 22, 31); x.fillText('R', 40, 38);
     const link = $('link[rel="icon"]'); if (link) link.href = c.toDataURL('image/png');
   });
-  // Pause song when tab/app is backgrounded or closed; resume on return
+  // Pause song when tab/app is backgrounded or closed (stays paused)
   document.addEventListener('visibilitychange', () => {
-    if (!song || !songStarted) return;
-    if (document.hidden) song.pause();
-    else song.play().catch(() => {});
+    if (song && songStarted && document.hidden) song.pause();
   });
   addEventListener('pagehide', () => { if (song) song.pause(); });
 })();
