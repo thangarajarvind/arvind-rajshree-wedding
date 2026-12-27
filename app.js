@@ -50,8 +50,8 @@
     ring(16, 100, 34, 9, 11.25);
     ring(32, 150, 20, 5);
     for (let i = 0; i < 48; i++) add('circle', { r: 2.2, cx: 0, cy: -182, transform: `rotate(${i * 7.5})`, fill: 'currentColor', stroke: 'none' }, g);
-    // Pause song when backgrounded; resume on next tap/key when they return
-  const resumeOnInteract = () => { if (!document.hidden && song && songStarted) song.play().catch(() => {}); };
+    // Pause song when backgrounded; resume on next tap/key when they return (unless manually paused)
+  const resumeOnInteract = () => { if (!document.hidden && song && songStarted && !userPaused) song.play().catch(() => {}); };
   document.addEventListener('visibilitychange', () => {
     if (!song || !songStarted) return;
     if (document.hidden) {
@@ -109,12 +109,25 @@
   const shower = (n = 90) => { if (!reduceMotion) spawn(n); };
 
   /* ───────── INTRO & BACKGROUND AUDIO ───────── */
-  const intro = $('#intro'), env = $('#envelope'), song = $('#bgSong');
-  let songStarted = false;
+  const intro = $('#intro'), env = $('#envelope'), song = $('#bgSong'), songBtn = $('#songBtn');
+  let songStarted = false, userPaused = false;
+  const syncSongBtn = () => {
+    if (!songBtn || !song) return;
+    songBtn.textContent = song.paused ? '🔇' : '🔊';
+    songBtn.setAttribute('aria-label', song.paused ? 'Play music' : 'Pause music');
+  };
+  songBtn?.addEventListener('click', () => {
+    if (!song) return;
+    if (song.paused) { userPaused = false; song.play().catch(() => {}); }
+    else { userPaused = true; song.pause(); }
+    syncSongBtn();
+  });
+  song?.addEventListener('play', syncSongBtn);
+  song?.addEventListener('pause', syncSongBtn);
   function openInvite() {
     if (env.classList.contains('open')) return;
     env.classList.add('open'); intro.classList.add('opening');
-    if (song) { songStarted = true; song.play().catch(() => {}); }
+    if (song) { songStarted = true; song.play().catch(() => {}); if (songBtn) songBtn.hidden = false; }
     setTimeout(() => {
       intro.classList.add('gone'); document.body.classList.remove('locked');
       $('#main').classList.add('show'); $('#nav').classList.add('show'); shower(140);
@@ -214,8 +227,8 @@
     x.fillText('A', 22, 31); x.fillText('R', 40, 38);
     const link = $('link[rel="icon"]'); if (link) link.href = c.toDataURL('image/png');
   });
-  // Pause song when backgrounded; resume on next tap/key when they return
-  const resumeOnInteract = () => { if (!document.hidden && song && songStarted) song.play().catch(() => {}); };
+  // Pause song when backgrounded; resume on next tap/key when they return (unless manually paused)
+  const resumeOnInteract = () => { if (!document.hidden && song && songStarted && !userPaused) song.play().catch(() => {}); };
   document.addEventListener('visibilitychange', () => {
     if (!song || !songStarted) return;
     if (document.hidden) {
