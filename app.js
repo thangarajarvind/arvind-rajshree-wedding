@@ -50,7 +50,14 @@
     ring(16, 100, 34, 9, 11.25);
     ring(32, 150, 20, 5);
     for (let i = 0; i < 48; i++) add('circle', { r: 2.2, cx: 0, cy: -182, transform: `rotate(${i * 7.5})`, fill: 'currentColor', stroke: 'none' }, g);
-  })();
+    // Pause song when tab/app is backgrounded or closed; resume on return
+  document.addEventListener('visibilitychange', () => {
+    if (!song || !songStarted) return;
+    if (document.hidden) song.pause();
+    else song.play().catch(() => {});
+  });
+  addEventListener('pagehide', () => { if (song) song.pause(); });
+})();
 
   /* ───────── PETAL SHOWER (canvas) ───────── */
   const cvs = $('#petals'), ctx = cvs.getContext('2d');
@@ -97,12 +104,13 @@
   }
   const shower = (n = 90) => { if (!reduceMotion) spawn(n); };
 
-  /* ───────── INTRO ───────── */
-  const intro = $('#intro'), env = $('#envelope');
+  /* ───────── INTRO & BACKGROUND AUDIO ───────── */
+  const intro = $('#intro'), env = $('#envelope'), song = $('#bgSong');
+  let songStarted = false;
   function openInvite() {
     if (env.classList.contains('open')) return;
     env.classList.add('open'); intro.classList.add('opening');
-    $('#bgSong')?.play().catch(() => {});
+    if (song) { songStarted = true; song.play().catch(() => {}); }
     setTimeout(() => {
       intro.classList.add('gone'); document.body.classList.remove('locked');
       $('#main').classList.add('show'); $('#nav').classList.add('show'); shower(140);
@@ -202,4 +210,11 @@
     x.fillText('A', 22, 31); x.fillText('R', 40, 38);
     const link = $('link[rel="icon"]'); if (link) link.href = c.toDataURL('image/png');
   });
+  // Pause song when tab/app is backgrounded or closed; resume on return
+  document.addEventListener('visibilitychange', () => {
+    if (!song || !songStarted) return;
+    if (document.hidden) song.pause();
+    else song.play().catch(() => {});
+  });
+  addEventListener('pagehide', () => { if (song) song.pause(); });
 })();
